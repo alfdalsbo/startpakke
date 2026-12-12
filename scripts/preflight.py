@@ -23,7 +23,7 @@ def preflight(root,expected):
                     with tar.extractfile(member) as source:target.write_bytes(source.read())
         script=temp/'scripts/verify.py'
         if not script.is_file():raise ValueError('Kandidaten mangler scripts/verify.py')
-        result=subprocess.run([sys.executable,str(script),'--root',str(temp),'--json'],capture_output=True,text=True)
+        result=subprocess.run([sys.executable,'-X','utf8',str(script),'--root',str(temp),'--json'],capture_output=True,encoding='utf-8')
         if result.returncode not in [0,1]:raise ValueError('Kandidatkontrollen feilet teknisk: '+result.stderr[-1500:])
         report=json.loads(result.stdout)
         if not isinstance(report,dict) or report.get('status') not in ('ok','blocked') or not isinstance(report.get('errors'),list) or not isinstance(report.get('warnings'),list):raise ValueError('Kandidatkontrollen returnerte en ugyldig rapport')

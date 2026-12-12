@@ -121,6 +121,8 @@ def check(root,ready=False,public=False):
     except (OSError,ValueError) as e:return {'errors':errors+['Uleselig systemkonfigurasjon: '+str(e)],'warnings':warnings,'measurements':[],'claim':CLAIM}
     if not isinstance(cfg,dict):return {'errors':errors+['Systemkonfigurasjon må være et objekt'],'warnings':warnings,'measurements':[],'claim':CLAIM}
     if type(cfg.get('schema_version')) is not int or cfg['schema_version']!=1:errors.append('Ukjent system schema_version')
+    # Etter piloten skal også vanlig kontroll og preflight oppdage tapt oppsett.
+    ready = ready or cfg.get('phase') == 'active'
     if cfg.get('phase') not in ('pilot','active'):errors.append('phase må være pilot eller active')
     if cfg.get('task_owner') not in ('markdown','github_issues'):errors.append('Velg én gyldig task_owner')
     if cfg.get('automation_enabled') is not False:errors.append('Automatisering er ikke implementert i startmalen')
