@@ -6,7 +6,7 @@ Alle programmer er lokale og bruker Python-standardbiblioteket. Kontrollkommando
 | --- | --- |
 | `python3 scripts/verify.py` | Nødvendige filer, konfigurasjon, én oppgaveeier, datoer, metadata, lenker, register- og dybderuter, bytegrenser og åpenbare hemmeligheter |
 | `python3 scripts/budget.py` | Samme budsjettregler, med størrelse og klasse for hver målt fil/rute |
-| `python3 scripts/verify.py --ready` | I tillegg utfylt grunnoppsett, pilotlenke og registrert bestått oppstart |
+| `python3 scripts/verify.py --ready` | Krever utfylt grunnoppsett, pilotlenke og bestått oppstart. Med `phase` satt til `active` gjelder kravene også ved vanlig kontroll og preflight. |
 | `python3 scripts/verify.py --public` | I tillegg at distribusjonsmalen har urørt oppstartskonfigurasjon, tom personlig oppgavekø og ingen egne saker |
 | `python3 scripts/preflight.py --expect-head <SHA>` | Hele staged Git-kandidaten i en isolert kopi, bundet til lest HEAD og rapportert tre-ID |
 | `python3 -m unittest discover -s tests -v` | Regresjoner for grenser, lenker, eierskap, metadata, nåbarhet og kandidatkontroll |

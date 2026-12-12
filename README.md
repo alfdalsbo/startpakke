@@ -27,7 +27,7 @@ python3 scripts/verify.py --ready
 python3 -m unittest discover -s tests -v
 ```
 
-På Windows kan du bruke `py -3` i stedet for `python3`. Vanlig kontroll skal bestå på den urørte malen. `--ready` skal feile inntil grunnoppsettet og en reell pilot er på plass. Den kontrollerer registrerte opplysninger, ikke om eksterne tilganger faktisk virker. Bruk [tilgangsprøven](docs/OPPSETT.md).
+På Windows kan du bruke `py -3` i stedet for `python3`. Vanlig kontroll skal bestå på den urørte malen. `--ready` skal feile inntil grunnoppsettet og en reell pilot er på plass. Den kontrollerer registrerte opplysninger, ikke om eksterne tilganger faktisk virker. Når du setter `phase` til `active`, sjekker også vanlig kontroll at oppsettet fortsatt er på plass. Bruk [tilgangsprøven](docs/OPPSETT.md).
 
 ## Systemets eiere
 

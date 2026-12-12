@@ -24,7 +24,7 @@ class RepoTest(unittest.TestCase):
     def setUp(self):
         self.temp = TemporaryDirectory(prefix='startpakke-test-')
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         for name in REQUIRED:
             self.write(name, '# Test\n')
         self.policy = deepcopy(POLICY)
@@ -244,6 +244,19 @@ class StructureTests(RepoTest):
         self.assert_error('ugyldig dato i Frist')
         self.assert_error('mangler Eier')
 
+    def test_active_always_checks_readiness(self):
+        self.cfg.update(phase='active')
+        self.write_config()
+        self.assert_error('Ikke avklart')
+        self.assert_error('Faktisk tilgang')
+        self.assert_error('Oppstartskvittering')
+        self.cfg.update(owner='Testperson', original_home='Kilde', delivery_home='Mappe', access_confirmed=True)
+        self.write_config()
+        self.write('context/OPPSTART.md', 'Status: bestått\nDato: 2026-10-19\nPilotsak: saker/prove.md\n')
+        self.assert_error('faktisk pilotsak')
+        self.add_case()
+        self.assertEqual(self.errors(), [])
+
     def test_ready_requires_config_receipt_and_existing_pilot(self):
         self.cfg.update(owner='Testperson', original_home='Avklart kilde', delivery_home='Avklart mappe', access_confirmed=True)
         self.write_config()
@@ -338,7 +351,7 @@ class NewCaseTests(RepoTest):
 
 class CommandLineTests(RepoTest):
     def run_script(self, script, *args):
-        return subprocess.run([sys.executable, str(REPO / 'scripts' / script), '--root', str(self.root), *args], capture_output=True, text=True)
+        return subprocess.run([sys.executable, '-X', 'utf8', str(REPO / 'scripts' / script), '--root', str(self.root), *args], capture_output=True, encoding='utf-8')
 
     def test_invalid_policy_still_returns_machine_readable_json(self):
         self.write('config/context-budgets.json', '[]')
